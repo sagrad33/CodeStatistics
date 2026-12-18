@@ -31,6 +31,79 @@
    В конце парсер подсчитывает общее число `new` против `delete` (`delete[]`) и `malloc` против `free`. Все собранные цифры передаются в функцию `showStats`, которая форматирует готовый отчёт и печатает его в панель **Output** при открытии, переключении или редактировании `.cpp` файла.
 
 
+## Описание функций
+
+### 1. analyzeCode(text)
+Принимает строку с исходным кодом на C++, очищает её от строк и комментариев, подсчитывает синтаксические конструкции и рассчитывает объём памяти.
+
+* **Параметры:**
+  * `text` (`string`) - исходный текст C++ файла.
+* **Возвращаемое значение:**
+  * `Object` - объект со статистикой кода и памяти, содержащий следующие поля:
+    * `lines` (`number`) - общее количество строк в файле;
+    * `commentLines` (`number`) - количество строк с комментариями (`//` и `/* */`);
+    * `functions` (`number`) - количество объявленных функций;
+    * `variables` (`number`) - количество объявленных переменных базовых типов;
+    * `ifs` (`number`) - количество условных операторов `if`;
+    * `loops` (`number`) - суммарное количество циклов `for` и `while`;
+    * `maxLineLength` (`number`) - максимальная длина строки в символах;
+    * `newCount` (`number`) - количество вызовов оператора `new`;
+    * `deleteCount` (`number`) - количество вызовов оператора `delete` и `delete[]`;
+    * `mallocCount` (`number`) - количество вызовов функции `malloc`;
+    * `freeCount` (`number`) - количество вызовов функции `free`;
+    * `hasLeak` (`boolean`) - флаг возможной утечки памяти (`true`, если `newCount > deleteCount` или `mallocCount > freeCount`);
+    * `memory` (`number`) - объём статической памяти в байтах;
+    * `dynamicMemory` (`number`) - объём динамической памяти в байтах;
+    * `totalMemory` (`number`) - общий объём памяти (`memory + dynamicMemory`).
+* **Пример вызова:**
+  ```javascript
+  const { analyzeCode } = require('./extension');
+
+  const code = `
+  int main() {
+      int a = 10;
+      int* arr = new int[5];
+      return 0;
+  }
+  `;
+
+  console.log(analyzeCode(code));
+  // >>> {
+  //   lines: 7,
+  //   commentLines: 0,
+  //   functions: 1,
+  //   variables: 2,
+  //   ifs: 0,
+  //   loops: 0,
+  //   maxLineLength: 30,
+  //   newCount: 1,
+  //   deleteCount: 0,
+  //   mallocCount: 0,
+  //   freeCount: 0,
+  //   hasLeak: true,
+  //   memory: 12,
+  //   dynamicMemory: 20,
+  //   totalMemory: 32
+  // }
+  ```
+
+### 2. activate(context)
+Создаёт раздел **Code Statistics** в окне **Output**, регистрирует команду `codeStatistics.analyze` и настраивает автоматический пересчёт статистики при изменении или переключении файла.
+
+* **Параметры:**
+  * `context` (`vscode.ExtensionContext`) - объект контекста VS Code для регистрации команд и подписок на события.
+* **Возвращаемое значение:**
+  * `undefined` - функция ничего не возвращает.
+
+### 3. showStats(doc)
+Внутренняя функция внутри `activate`. Проверяет язык открытого документа (`cpp`), запускает `analyzeCode()` и печатает готовый отчёт в панель **Output**.
+
+* **Параметры:**
+  * `doc` (`vscode.TextDocument`) - объект активного текстового документа из редактора VS Code.
+* **Возвращаемое значение:**
+  * `undefined` - функция ничего не возвращает, а выводит отформатированный текст в канал `Code Statistics`.
+
+
 ## Ограничения
 
 * Не учитываются пользовательские классы, структуры, шаблоны (`std::vector`, `std::string`) и модификаторы (`unsigned`, `long long`).
