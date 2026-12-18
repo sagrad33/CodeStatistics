@@ -47,6 +47,4 @@
 ## Запуск
 
 1. Откройте папку проекта в **VS Code** и нажмите `F5`.
-2. В новом окне откройте `.cpp` файл, нажмите `Ctrl + Shift + P` и выполните **Code Statistics: Analyze**.
-2. Откройте любой `.cpp` файл, нажмите `Ctrl + Shift + P` и выберите **Code Statistics: Analyze**.
-3. Для прогона тестов выполните в терминале `node test.js`.
+2. В новом окне откройте `.cpp` файл, нажмите `Ctrl + Shift + P` и выберите **Code Statistics: Analyze**.
