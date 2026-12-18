@@ -51,7 +51,7 @@
     * `deleteCount` (`number`) - количество вызовов оператора `delete` и `delete[]`;
     * `mallocCount` (`number`) - количество вызовов функции `malloc`;
     * `freeCount` (`number`) - количество вызовов функции `free`;
-    * `hasLeak` (`boolean`) - флаг возможной утечки памяти (`true`, если `newCount > deleteCount` или `mallocCount > freeCount`);
+    * `hasLeak` (`bool`) - флаг возможной утечки памяти (`true`, если `newCount > deleteCount` или `mallocCount > freeCount`);
     * `memory` (`number`) - объём статической памяти в байтах;
     * `dynamicMemory` (`number`) - объём динамической памяти в байтах;
     * `totalMemory` (`number`) - общий объём памяти (`memory + dynamicMemory`).
